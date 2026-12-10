@@ -300,6 +300,23 @@ const L = { W: 1, H: 1, corner: false, tx: 0, ty: 0, dFinal: 10, dIntro: 3.3 };
 const ROBOT_H = 3.2;   // feet (-1.43) to antenna (1.75)
 const ROBOT_CY = 0.16;
 
+// Phones: the part of the screen that is always visible. Safari's toolbars can
+// sit over the bottom of the page, so measure the smallest viewport (svh) and
+// the home-indicator inset, and keep the robot above both.
+const probe = document.createElement('div');
+probe.setAttribute('aria-hidden', 'true');
+probe.style.cssText =
+  'position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;' +
+  'height:100vh;height:100svh;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box;';
+document.body.appendChild(probe);
+
+function visibleBottom() {
+  const svh = probe.getBoundingClientRect().height - (parseFloat(getComputedStyle(probe).paddingBottom) || 0);
+  const safe = parseFloat(getComputedStyle(probe).paddingBottom) || 0;
+  const vv = window.visualViewport ? window.visualViewport.height : L.H;
+  return Math.min(L.H, vv, svh || L.H) - safe;
+}
+
 function layout() {
   L.W = window.innerWidth;
   L.H = window.innerHeight;
@@ -319,9 +336,11 @@ function layout() {
     px = Math.max(235, Math.min(290, L.H * 0.35));
     // Leave room on the right for the raised hand when it waves.
     L.tx = L.W - px * 0.4 - 10;
-    L.ty = L.H - px * 0.53 - 8;
+    L.ty = visibleBottom() - px * 0.53 - 10;
   }
-  L.reserve = L.corner ? px + 30 : 48;
+  // Space from the robot's head to the bottom of the window, plus a small gap.
+  L.reserve = L.corner ? Math.ceil(L.H - (L.ty - px * 0.5) + 14) : 48;
+  root.style.setProperty('--robot-reserve', `${L.corner ? L.reserve : 0}px`);
   L.dFinal = ROBOT_H / ((px / L.H) * 2 * TAN);
 
   // Opening shot: the whole robot, centred, with room around it.
@@ -888,6 +907,8 @@ for (const li of contactItems) {
 }
 
 window.addEventListener('resize', layout);
+// Phone toolbars sliding in and out change the visible height.
+if (window.visualViewport) window.visualViewport.addEventListener('resize', layout);
 
 /* =========================================================================
    Go
