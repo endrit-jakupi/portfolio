@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Endrit Jakupi</title>
+  <meta name="description" content="Endrit Jakupi, Software Engineer based in Zürich, Switzerland.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    // Hide content for the intro only when JS runs and motion is welcome.
+    (function () {
+      var d = document.documentElement;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('js-intro');
+      // If the 3D scene can't load (offline, blocked CDN, no WebGL), show the page anyway.
+      setTimeout(function () {
+        if (!window.__robotStarted) {
+          d.classList.remove('js-intro', 'intro-running');
+          d.classList.add('no-robot');
+        }
+      }, 5000);
+    })();
+  </script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three/three.module.min.js",
+        "three/addons/": "./lib/three/addons/"
+      }
+    }
+  </script>
+  <!-- Start fetching the robot's code right away, in parallel with the page -->
+  <link rel="modulepreload" href="lib/three/three.module.min.js">
+  <link rel="modulepreload" href="lib/three/addons/RoundedBoxGeometry.js">
+  <link rel="modulepreload" href="lib/three/addons/RoomEnvironment.js">
+  <link rel="modulepreload" href="main.js">
+  <script type="module" src="main.js"></script>
+  <script type="module" src="cursor.js"></script>
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <svg id="beam" aria-hidden="true">
+    <line x1="0" y1="0" x2="0" y2="0"></line>
+    <circle class="nib" r="2.75" cx="0" cy="0"></circle>
+  </svg>
+
+  <main class="page">
+    <div class="col">
+      <header class="ident">
+        <figure class="portrait">
+          <img src="assets/portrait.jpg" alt="Portrait of Endrit Jakupi" width="640" height="640" decoding="async">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"></circle></svg>
+        </figure>
+        <h1 class="name" data-type>Endrit Jakupi</h1>
+      </header>
+
+      <p class="role" data-type>Software Engineer</p>
+      <p class="place" data-type>Based in Zürich, Switzerland</p>
+
+      <p class="bio" data-type>Software Engineer with a Master’s degree in Computer Science from the University of Bern, with a specialization in Data Science and a strong interest in Artificial Intelligence. Experienced in developing software applications, including backend development, database design, and data-driven features.</p>
+
+      <ul class="contacts" aria-label="Contact">
+        <li>
+          <a class="icon" href="mailto:endritjakupi08@gmail.com" aria-label="Email endritjakupi08@gmail.com" data-tip="endritjakupi08@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="icon" href="tel:+41783326510" aria-label="Call +41 78 332 65 10" data-tip="+41 78 332 65 10">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.4v2.7a1.9 1.9 0 0 1-2.1 1.9 18.8 18.8 0 0 1-8.2-2.9 18.5 18.5 0 0 1-5.7-5.7A18.8 18.8 0 0 1 2.1 4.1 1.9 1.9 0 0 1 4 2h2.7a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.7a1.9 1.9 0 0 1-.4 2L7.7 9.5a15.2 15.2 0 0 0 5.7 5.7l1.2-1.2a1.9 1.9 0 0 1 2-.4c.9.3 1.8.6 2.7.7a1.9 1.9 0 0 1 1.7 2.1z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="icon" href="https://github.com/endrit-jakupi" target="_blank" rel="noopener" aria-label="GitHub profile" data-tip="github.com/endrit-jakupi">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="icon" href="https://www.linkedin.com/in/endrit-jakupi" target="_blank" rel="noopener" aria-label="LinkedIn profile" data-tip="linkedin.com/in/endrit-jakupi">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

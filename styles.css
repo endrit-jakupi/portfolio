@@ -1,0 +1,307 @@
+:root {
+  --ink: rgb(94 94 94);
+  --paper: #ffffff;
+  --hair: rgb(94 94 94 / 0.24);
+  --font: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pad-x: clamp(20px, 7vw, 128px);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: var(--ink); color: var(--paper); }
+
+/* ---------- 3D stage + writing beam ---------- */
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+#stage.ready { opacity: 1; }
+
+#beam {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+#beam.on { opacity: 1; }
+#beam line {
+  stroke: var(--ink);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-dasharray: 0.5 5.5;
+  animation: flow 0.45s linear infinite;
+}
+#beam .nib { fill: var(--ink); }
+
+@keyframes flow { to { stroke-dashoffset: -6; } }
+
+/* ---------- Layout ---------- */
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: clamp(40px, 9vh, 104px) var(--pad-x);
+  overflow-x: clip;
+}
+
+.col {
+  width: 100%;
+  max-width: 46rem;
+}
+
+/* ---------- Photo + name on one line ---------- */
+
+.ident {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.portrait {
+  position: relative;
+  flex: none;
+  width: 7rem;
+  aspect-ratio: 1;
+  margin: 0;
+}
+.portrait img {
+  position: absolute;
+  inset: 7px;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f2f2f2;
+  clip-path: circle(50% at 50% 50%);
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+.ring circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.1;
+  stroke-dasharray: 308;
+  stroke-dashoffset: 0;
+}
+
+/* ---------- Type ---------- */
+
+.name {
+  margin: 0;
+  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.75rem);
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.role {
+  margin: 1.75rem 0 0;
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
+  line-height: 1.25;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+
+.place {
+  margin: 0.3rem 0 0;
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  line-height: 1.4;
+}
+
+.bio {
+  margin: 1.5rem 0 0;
+  max-width: 41em;
+  text-wrap: pretty;
+}
+
+/* ---------- Contact icons ---------- */
+
+.contacts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--hair);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.icon svg { width: 1.375rem; height: 1.375rem; display: block; }
+
+/* What the icon opens, shown on hover/focus */
+.icon::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.6rem);
+  transform: translateY(-3px);
+  white-space: nowrap;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.4rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+@media (hover: hover) {
+  .icon:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .icon:hover::after { opacity: 1; transform: translateY(0); }
+}
+.icon:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.icon:focus-visible::after { opacity: 1; transform: translateY(0); }
+@media (hover: none) {
+  .icon::after { display: none; }
+}
+
+.ghost {
+  position: fixed;
+  z-index: 3;
+  margin: 0;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.icon:focus-visible { outline-offset: 3px; }
+
+/* ---------- Cursor: the normal pointer, with a graphite circle following behind it ---------- */
+
+body.over-robot { cursor: pointer; }
+
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+.cursor-dot.on { opacity: 1; }
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot { display: none; }
+}
+
+/* ---------- Typed text ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.w { white-space: nowrap; }
+.ch { transition: opacity 0.16s ease; }
+
+/* ---------- Intro states (only while the robot is writing) ---------- */
+
+.js-intro [data-type]:not(.is-wrapped) { opacity: 0; }
+.js-intro .ch:not(.on) { opacity: 0; }
+.js-intro .ring circle { stroke-dashoffset: 308; }
+.js-intro .portrait img { clip-path: circle(0% at 50% 50%); }
+.js-intro .contacts li:not(.in) .icon { opacity: 0; }
+
+/* ---------- Wide screens: keep room for the robot on the right ---------- */
+
+@media (min-width: 880px) {
+  .col { max-width: min(46rem, 58vw); }
+  .portrait { width: clamp(7.5rem, 4rem + 4.5vw, 9.5rem); }
+}
+
+/* ---------- Short laptop screens: keep the whole page above the fold ---------- */
+
+@media (min-width: 880px) and (max-height: 820px) {
+  .page { padding-top: 32px; padding-bottom: 40px; }
+  .portrait { width: clamp(7rem, 3.5rem + 4.2vw, 8.25rem); }
+  .name { font-size: clamp(2.25rem, 1.4rem + 3vw, 4.25rem); }
+  .role { margin-top: 1.25rem; }
+  .bio { margin-top: 1.1rem; }
+  .contacts { margin-top: 1.5rem; }
+}
+
+/* ---------- Small screens: robot lives in the bottom-right corner ---------- */
+
+@media (max-width: 879px) {
+  body { font-size: 1rem; }
+  .page {
+    align-items: flex-start;
+    padding-top: max(68px, calc(env(safe-area-inset-top) + 36px));
+    padding-bottom: 360px;
+  }
+  .portrait { width: 5.25rem; }
+  .portrait img { inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); }
+  .role { margin-top: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #beam line { animation: none; }
+  #stage, .ch, .icon, .icon::after { transition: none; }
+}
